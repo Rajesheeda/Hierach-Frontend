@@ -8,11 +8,20 @@ import {
   validateInput, json
 } from '../lib/certificates.mjs';
 
+// Explains a misconfigured password without revealing it (null when the setup is fine)
+function passwordSetupProblem() {
+  const value = process.env.ADMIN_PASSWORD;
+  if (value && value.length >= 12) return null;
+  if (value) return 'ADMIN_PASSWORD is set in Netlify but is shorter than 12 characters. Use a longer one, then redeploy.';
+  const lookalike = Object.keys(process.env).find((k) => k.toUpperCase() === 'ADMIN_PASSWORD' || k.toUpperCase() === 'ADMIN-PASSWORD');
+  if (lookalike) return `Netlify has a variable named "${lookalike}". Rename it to ADMIN_PASSWORD (capital letters, underscore), then redeploy.`;
+  return 'ADMIN_PASSWORD is not visible to the site functions. In Netlify, check the variable is on this site, its scopes include Functions, and it applies to Production, then redeploy.';
+}
+
 export default async (req) => {
   if (!isAuthorised(req)) {
     await sleep(900); // slow down password guessing
-    const configured = (process.env.ADMIN_PASSWORD || '').length >= 12;
-    return json({ error: configured ? 'Wrong password.' : 'ADMIN_PASSWORD is not set (min 12 characters) in the Netlify environment.' }, 401);
+    return json({ error: passwordSetupProblem() || 'Wrong password.' }, 401);
   }
 
   let store;
