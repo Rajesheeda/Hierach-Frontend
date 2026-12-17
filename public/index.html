@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HierachAI — AI Agents, Automation &amp; Satellite Intelligence</title>
+  <meta name="description" content="HierachAI builds AI agents, AI workflows and automations, AI chatbots, and satellite image processing and agriculture satellite solutions for enterprises, agriculture and government.">
+  <meta name="theme-color" content="#06080d">
+  <link rel="canonical" href="https://hierachai.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HierachAI — Intelligence that works as a team">
+  <meta property="og:description" content="AI agents, workflow automation, chatbots and satellite intelligence for enterprises, agriculture and government.">
+  <meta property="og:url" content="https://hierachai.com/">
+  <meta property="og:image" content="https://hierachai.com/assets/hierachai-logo.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/script.js"></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="spot"></span><span class="grain"></span></div>
+  <!-- Icon sprite: <svg class="icon"><use href="#i-name"/></svg> -->
+  <svg width="0" height="0" class="sr-only" aria-hidden="true">
+    <symbol id="i-logo" viewBox="266 98 424 512"><g stroke-width="19"><path d="M478 208V556M332 268H624M332 268V330M624 268V330M478 352 398 430H318M398 430 353 497M478 352 558 430H638M558 430 603 497M478 455 430 488V515L420 530M478 455 526 488V515L536 530"/><circle cx="478" cy="158" r="50"/><circle cx="332" cy="352" r="22"/><circle cx="624" cy="352" r="22"/><circle cx="296" cy="432" r="22"/><circle cx="660" cy="432" r="22"/><circle cx="341" cy="515" r="22"/><circle cx="615" cy="515" r="22"/><circle cx="408" cy="548" r="22"/><circle cx="548" cy="548" r="22"/><circle cx="478" cy="578" r="22"/></g></symbol>
+    <symbol id="i-workflow" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18M6 17v-6M11 17V5M16 17v-9M21 17v-3"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3.5"/><path d="M12 4v4M2 13v3M22 13v3"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1.2"/><circle cx="15" cy="14" r="1.2"/></symbol>
+    <symbol id="i-gov" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9.5 21v-8M14.5 21v-8M2 10l10-6 10 6H2z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 1 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 1 0 5.66 5.66l1-1"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.2-8 9-4.5-.8-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.5"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.8 7 22l5-3 5 3-1.5-8.2"/><path d="m9.5 9 1.7 1.7L14.5 7.5"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+    <symbol id="i-human" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></symbol>
+    <symbol id="i-satellite" viewBox="0 0 24 24"><rect x="9" y="9" width="6" height="6" rx="1" transform="rotate(45 12 12)"/><path d="M8.5 8.5 5 5M15.5 15.5 19 19"/><path d="M3 7l4-4 3 3-4 4zM14 17l3-3 4 4-4 3z"/><path d="M3.5 15.5A6 6 0 0 0 8.5 20.5"/><path d="M3 19a3 3 0 0 0 2 2"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 13 11"/><path d="M3 21l2-2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="HierachAI home">
+        <span class="brand-mark"><svg class="icon"><use href="#i-logo"/></svg></span>
+        HierachAI
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="#products">Products</a>
+        <a href="#services">Services</a>
+        <a href="#geospatial">Satellite AI</a>
+        <a href="#training">Training</a>
+        <a href="#about">About</a>
+        <a href="#hackathons">Hackathons</a>
+        <a href="#partners" data-nav-for="partners">Partners</a>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-primary btn-sm" href="#contact">Talk to us</a>
+        <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================================ HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="chip"><span class="pulse-dot"></span>AI agents · Automation · Satellite intelligence</span>
+          <h1>Intelligence that <em>works as a team.</em></h1>
+          <p class="hero-lead">
+            HierachAI builds AI agents, workflow automations and chatbots that do real work, and turns satellite imagery
+            into decisions for agriculture, enterprise and government. We ship products, deliver services and train the people who run them.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Talk to us <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="#products">Explore the platform</a>
+          </div>
+          <div class="hero-meta">
+            <span><svg class="icon"><use href="#i-shield"/></svg>On-prem &amp; private cloud</span>
+            <span><svg class="icon"><use href="#i-human"/></svg>Human-in-the-loop</span>
+            <span><svg class="icon"><use href="#i-check"/></svg>Audit-ready by design</span>
+          </div>
+        </div>
+
+        <div class="agent-panel" aria-label="Illustration: an orchestrator agent delegating tasks to specialist agents">
+          <div class="agent-panel-bar">
+            <i></i><i></i><i></i>
+            <span class="title">orchestrator · live run</span>
+            <span class="live"><span class="pulse-dot"></span>running</span>
+          </div>
+          <canvas id="agent-canvas" aria-hidden="true"></canvas>
+          <div class="agent-log" id="agent-log" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="horizon" aria-hidden="true"></div>
+
+    <!-- Expertise ticker -->
+    <div class="ticker" aria-label="Our expertise">
+      <div class="ticker-track">
+        <ul class="ticker-list">
+          <li><svg class="icon"><use href="#i-satellite"/></svg>Satellite image processing</li>
+          <li><svg class="icon"><use href="#i-leaf"/></svg>Agriculture satellite solutions</li>
+          <li><svg class="icon"><use href="#i-workflow"/></svg>AI workflows</li>
+          <li><svg class="icon"><use href="#i-zap"/></svg>Automation</li>
+          <li><svg class="icon"><use href="#i-chat"/></svg>AI chatbots</li>
+          <li><svg class="icon"><use href="#i-bot"/></svg>Multi-agent systems</li>
+          <li><svg class="icon"><use href="#i-gov"/></svg>GovTech AI</li>
+          <li><svg class="icon"><use href="#i-shield"/></svg>On-prem deployment</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Partner logo strip (filled from data/site-content.json, hidden if empty) -->
+    <div class="logo-strip" id="logo-strip" hidden>
+      <div class="container">
+        <p>Trusted through MoUs &amp; partnerships</p>
+        <div class="logo-row" id="logo-row"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================ PRODUCTS -->
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">// Products</span>
+          <h2>Built in-house. <em>Ready for scale.</em></h2>
+          <p>Our core platform for organisational intelligence, deployed in the cloud or on your own infrastructure.</p>
+        </div>
+
+        <article class="card product-hero" data-reveal>
+          <div>
+            <div class="tag-row"><span class="tag">Core product</span><span class="tag tag-accent">Patent pending</span></div>
+            <h3>The HierachAI Platform</h3>
+            <p>Organisational intelligence for government and enterprise. HierachAI mirrors your reporting hierarchy as a tree of AI agents, one per role. Updates flow up through the right agents, leaders get answers with their sources, and missing data becomes a tracked inquiry instead of another follow-up call.</p>
+            <ul>
+              <li><svg class="icon"><use href="#i-check"/></svg>One AI agent per role, mirroring your organisation chart</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Role Rule Book, Validation Hub and Summary Lineage Engine</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Sourced answers for leaders; data gaps become tracked inquiries</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Telugu, Hindi and English; cloud, private cloud or on-prem</li>
+            </ul>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-sm" href="https://dev.hierachai.com" target="_blank" rel="noopener">Try the live demo <svg class="icon"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-ghost btn-sm" href="#contact">Book a walkthrough</a>
+            </div>
+          </div>
+          <div class="console" aria-label="Example of a question answered by the agent hierarchy">
+            <div class="console-head"><i></i><i></i><i></i></div>
+<pre><span class="c"># example · org-intelligence query</span>
+<span class="k">ask:</span>      <span class="s">"Why are approvals delayed in Mandal 4?"</span>
+<span class="k">route:</span>    collector → mandal officer
+          → village secretariat agents
+<span class="k">answer:</span>   summary with source lineage
+<span class="k">gaps:</span>     missing updates → tracked inquiries
+<span class="k">checks:</span>   [role-rules, validation-hub]
+<span class="k">approval:</span> <span class="s">human-in-the-loop</span>
+<span class="k">deploy:</span>   <span class="s">on-prem · private cloud</span></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================ SERVICES -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">// Services</span>
+          <h2>From first workflow to <em>full autonomy.</em></h2>
+          <p>We design, build and run AI systems around how your organisation actually works.</p>
+        </div>
+
+        <div class="bento">
+          <article class="card wide" data-reveal>
+            <div class="card-top"><div class="card-icon"><svg class="icon"><use href="#i-workflow"/></svg></div><span class="tag">Automation</span></div>
+            <h3>AI Workflows &amp; Automation</h3>
+            <p>Multi-agent workflows and automations that execute tasks, exchange information and run business processes end to end, from the inbox to the ERP.</p>
+            <div class="flow"><span>request</span><b>→</b><span>planner</span><b>→</b><span>specialists</span><b>→</b><span>review</span><b>→</b><span>done</span></div>
+          </article>
+          <article class="card" data-reveal>
+            <div class="card-top"><div class="card-icon"><svg class="icon"><use href="#i-chat"/></svg></div><span class="tag">Chatbots</span></div>
+            <h3>AI Chatbots &amp; Assistants</h3>
+            <p>Multilingual chatbots for customer support, citizen helpdesks and internal teams, on web and messaging apps, grounded in your own documents and data.</p>
+          </article>
+          <article class="card" data-reveal>
+            <div class="card-top"><div class="card-icon"><svg class="icon"><use href="#i-layers"/></svg></div><span class="tag">Knowledge</span></div>
+            <h3>Enterprise Knowledge Intelligence</h3>
+            <p>Documents, emails and databases unified into one knowledge layer for fast, contextual answers.</p>
+          </article>
+          <article class="card" data-reveal>
+            <div class="card-top"><div class="card-icon"><svg class="icon"><use href="#i-chart"/></svg></div><span class="tag">Decisions</span></div>
+            <h3>AI Decision Support</h3>
+            <p>Real-time analytics, risk assessments, escalations and automated reporting pipelines for leadership and operations.</p>
+          </article>
+          <article class="card" data-reveal>
+            <div class="card-top"><div class="card-icon"><svg class="icon"><use href="#i-bot"/></svg></div><span class="tag">Agents</span></div>
+            <h3>Custom AI Agent Development</h3>
+            <p>Specialised agents for HR, finance, operations, compliance, citizen services and internal tooling.</p>
+          </article>
+          <article class="card" data-reveal>
+            <div class="card-top"><div class="card-icon"><svg class="icon"><use href="#i-gov"/></svg></div><span class="tag">GovTech</span></div>
+            <h3>GovTech AI Solutions</h3>
+            <p>AI for governance initiatives, public-service monitoring, field operations, grievance handling and digital administration.</p>
+          </article>
+          <article class="card" data-reveal>
+            <div class="card-top"><div class="card-icon"><svg class="icon"><use href="#i-link"/></svg></div><span class="tag">Integration</span></div>
+            <h3>System Integration &amp; Orchestration</h3>
+            <p>Connecting ERP, CRM and MIS with AI pipelines for unified automation across fragmented systems.</p>
+          </article>
+          <article class="card" data-reveal>
+            <div class="card-top"><div class="card-icon"><svg class="icon"><use href="#i-shield"/></svg></div><span class="tag">Security</span></div>
+            <h3>Secure On-Prem &amp; Private Cloud</h3>
+            <p>Enterprise- and government-grade deployments with data-privacy controls and audit-ready compliance. Your data stays where it belongs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== GEOSPATIAL -->
+    <section class="section" id="geospatial">
+      <div class="container geo-grid">
+        <div>
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">// Satellite &amp; geospatial intelligence</span>
+            <h2>From orbit to <em>field-level action.</em></h2>
+            <p>We process satellite imagery at scale and put AI agents on top of it, so agencies, agri-businesses and enterprises get answers instead of pixels.</p>
+          </div>
+          <div class="geo-cards">
+            <article class="card" data-reveal>
+              <div class="card-top"><div class="card-icon"><svg class="icon"><use href="#i-satellite"/></svg></div><span class="tag">Imagery</span></div>
+              <h3>Satellite Image Processing</h3>
+              <p>Multispectral, SAR and drone imagery pipelines: cloud masking, mosaicking, change detection, and land-use and land-cover classification.</p>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card-top"><div class="card-icon"><svg class="icon"><use href="#i-leaf"/></svg></div><span class="tag">Agriculture</span></div>
+              <h3>Agriculture Satellite Solutions</h3>
+              <p>Crop-health monitoring, crop-type mapping, sowing and yield estimation, water-stress alerts and farm-level advisories.</p>
+            </article>
+          </div>
+          <div class="flow geo-tags" data-reveal><span>NDVI &amp; vegetation indices</span><span>change detection</span><span>crop mapping</span><span>yield estimation</span><span>field boundaries</span><span>GIS dashboards</span></div>
+        </div>
+
+        <div class="agent-panel sat-panel" data-reveal aria-label="Illustration: crop-health analysis of farm plots from satellite imagery">
+          <div class="agent-panel-bar">
+            <i></i><i></i><i></i>
+            <span class="title">crop-health · sample field</span>
+            <span class="live"><span class="pulse-dot"></span>scanning</span>
+          </div>
+          <div class="sat-view" id="sat-view" aria-hidden="true">
+            <div class="sat-grid" id="sat-grid"></div>
+            <div class="sat-scan"></div>
+            <div class="sat-callout c1"><b>Plot 14</b> water stress detected</div>
+            <div class="sat-callout c2"><b>Plot 03</b> healthy · index 0.78</div>
+          </div>
+          <div class="sat-foot" aria-hidden="true">
+            <div class="sat-legend"><span>low</span><i></i><span>high</span></div>
+            <div class="sat-stats"><span><b>1,240</b> ha</span><span><b>82%</b> healthy</span><span><b>3</b> alerts</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ APPROACH -->
+    <section class="section" id="approach">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <span class="eyebrow">// How we work</span>
+          <h2>Four steps from <em>manual to autonomous.</em></h2>
+        </div>
+        <div class="pipeline">
+          <div class="step" data-reveal>
+            <div class="step-num">01</div>
+            <div><h3>Map the workflow</h3><p>We sit with your teams, map the process and find where agents remove the most manual effort.</p></div>
+          </div>
+          <div class="step" data-reveal>
+            <div class="step-num">02</div>
+            <div><h3>Design the agents</h3><p>A hierarchy of planner and specialist agents, with clear roles, tools and approval points.</p></div>
+          </div>
+          <div class="step" data-reveal>
+            <div class="step-num">03</div>
+            <div><h3>Integrate &amp; secure</h3><p>Connect your systems and data, add guardrails, and deploy on-prem or in private cloud.</p></div>
+          </div>
+          <div class="step" data-reveal>
+            <div class="step-num">04</div>
+            <div><h3>Operate &amp; improve</h3><p>Dashboards, evaluations and feedback loops keep accuracy rising after go-live.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== CONSULTING -->
+    <section class="section" id="consulting">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">// Consulting &amp; enablement</span>
+          <h2>Strategy that ships.</h2>
+          <p>Guidance to plan, de-risk and accelerate your AI adoption.</p>
+        </div>
+        <div class="consult-grid">
+          <article class="card consult" data-reveal>
+            <div class="card-icon"><svg class="icon"><use href="#i-map"/></svg></div>
+            <div><h3>Workflow Mapping &amp; Process Digitisation</h3><p>Analysis and digitisation of your processes to maximise efficiency and automation potential.</p></div>
+          </article>
+          <article class="card consult" data-reveal>
+            <div class="card-icon"><svg class="icon"><use href="#i-trend"/></svg></div>
+            <div><h3>AI Adoption Strategy</h3><p>Roadmaps for enterprises and governments to integrate AI into operations and culture.</p></div>
+          </article>
+          <article class="card consult" data-reveal>
+            <div class="card-icon"><svg class="icon"><use href="#i-db"/></svg></div>
+            <div><h3>Model Training &amp; Data Validation</h3><p>Training models and ensuring data quality, accuracy and compliance with industry standards.</p></div>
+          </article>
+          <article class="card consult" data-reveal>
+            <div class="card-icon"><svg class="icon"><use href="#i-dash"/></svg></div>
+            <div><h3>Dashboards, Reporting &amp; Analytics</h3><p>Dashboards and reporting that plug into your existing analytics infrastructure.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ TRAINING -->
+    <section class="section" id="training">
+      <div class="container split">
+        <div data-reveal>
+          <span class="eyebrow">// Training &amp; internships</span>
+          <h2 class="section-title-lg">Grow the people who <em>build with AI.</em></h2>
+          <p class="muted-lead">Paid training programmes for teams, and internships for students, led by practitioners who ship agentic systems.</p>
+          <ul class="feature-list">
+            <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span><div><strong>Hands-on workshops</strong><span>Practical exercises on real-world applications.</span></div></li>
+            <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span><div><strong>Expert-led sessions</strong><span>Case studies from live enterprise and GovTech projects.</span></div></li>
+            <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span><div><strong>Internships</strong><span>Students work on production projects with mentorship.</span></div></li>
+            <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span><div><strong>Verifiable certificates</strong><span>Every certificate carries a QR code you can check on this site.</span></div></li>
+          </ul>
+        </div>
+        <aside class="card verify-card" data-reveal>
+          <h3><svg class="icon"><use href="#i-badge"/></svg>Verify a certificate</h3>
+          <p>Scan the QR code on a HierachAI certificate, or enter its ID below to confirm it's genuine.</p>
+          <form class="inline-form" id="verify-form" action="/verify/" method="get">
+            <label class="sr-only" for="verify-id">Certificate ID</label>
+            <input id="verify-id" name="id" type="text" placeholder="HAI-2026-XXXXXXXX" autocomplete="off" spellcheck="false" required>
+            <button class="btn btn-primary" type="submit">Verify</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =============================================================== ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <span class="eyebrow">// Who we are</span>
+          <h2>Mission &amp; <em>vision.</em></h2>
+        </div>
+        <div class="mv-grid">
+          <article class="card mv-card" data-reveal>
+            <div class="card-icon"><svg class="icon"><use href="#i-target"/></svg></div>
+            <h3>Mission</h3>
+            <p>To empower organisations with intelligent automation that reduces manual effort, accelerates decision-making and improves operational transparency across systems and departments.</p>
+          </article>
+          <article class="card mv-card" data-reveal>
+            <div class="card-icon"><svg class="icon"><use href="#i-eye"/></svg></div>
+            <h3>Vision</h3>
+            <p>To become the leading AI orchestration platform enabling enterprises and public institutions to operate through collaborative, autonomous digital agents, driving scale, efficiency and data-driven governance.</p>
+          </article>
+        </div>
+
+        <ul class="cred-row" data-reveal aria-label="Company credentials">
+          <li><svg class="icon"><use href="#i-badge"/></svg>DPIIT-recognised startup</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>MSME registered</li>
+          <li><svg class="icon"><use href="#i-spark"/></svg>Patent application published</li>
+          <li><svg class="icon"><use href="#i-human"/></svg>Women-led</li>
+          <li><svg class="icon"><use href="#i-shield"/></svg><a href="/security/">Security &amp; trust</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========================================================== HACKATHONS -->
+    <section class="section" id="hackathons">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">// Hackathons &amp; government POCs</span>
+          <h2>Proven in <em>government challenges.</em></h2>
+          <p>Solutions we built for Government of Andhra Pradesh hackathons, now taken forward as products and proof-of-concepts.</p>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= ACHIEVEMENTS -->
+    <section class="section" id="impact" hidden>
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">// Impact</span>
+          <h2>Milestones we're <em>proud of.</em></h2>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= PARTNERS / MoUs -->
+    <section class="section" id="partners" hidden>
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">// Partnerships</span>
+          <h2>MoUs &amp; <em>collaborations.</em></h2>
+          <p>Institutions and organisations we've formally partnered with.</p>
+        </div>
+        <div class="mou-grid" id="mou-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================= CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta-panel contact-panel" data-reveal>
+          <div class="contact-copy">
+            <span class="eyebrow">// Get in touch</span>
+            <h2>Let's put your first <em>agent team</em> to work.</h2>
+            <p>Tell us about the workflow that slows you down, the district you want to monitor or the crop season you need to plan. We reply within two working days.</p>
+            <ul class="contact-facts">
+              <li><svg class="icon"><use href="#i-mail"/></svg><a href="mailto:founder@hierachai.com">founder@hierachai.com</a></li>
+              <li><svg class="icon"><use href="#i-map"/></svg>Vijayawada, Andhra Pradesh, India</li>
+              <li><svg class="icon"><use href="#i-spark"/></svg><a href="https://dev.hierachai.com" target="_blank" rel="noopener">Live platform demo</a></li>
+            </ul>
+          </div>
+          <form class="contact-form" name="contact" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="company_website">
+            <input type="hidden" name="form-name" value="contact">
+            <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
+            <div class="form-row">
+              <label>Name<input name="name" type="text" autocomplete="name" required maxlength="120"></label>
+              <label>Organisation<input name="organisation" type="text" autocomplete="organization" maxlength="160"></label>
+            </div>
+            <div class="form-row">
+              <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+              <label>Phone <span class="opt">(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+            </div>
+            <label>I'm interested in
+              <select name="interest" required>
+                <option value="">Choose one</option>
+                <option>HierachAI Platform demo</option>
+                <option>AI workflows, automation or chatbots</option>
+                <option>Satellite and agriculture solutions</option>
+                <option>Government / GovTech project</option>
+                <option>Training or internships</option>
+                <option>Partnership or MoU</option>
+                <option>Something else</option>
+              </select>
+            </label>
+            <label>How can we help?<textarea name="message" rows="4" required maxlength="3000"></textarea></label>
+            <button class="btn btn-primary" type="submit">Send message <svg class="icon"><use href="#i-arrow"/></svg></button>
+            <p class="form-note">We use these details only to reply to you. See our <a href="/privacy/">privacy policy</a>.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark"><svg class="icon"><use href="#i-logo"/></svg></span>HierachAI</a>
+        <p>AI agents, automation and satellite intelligence for government, agriculture and enterprise.</p>
+        <p class="footer-legal">HierachAI Technologies Private Limited<br>CIN U62013AP2025PTC121714 · DPIIT-recognised startup<br>Andhra Pradesh, India</p>
+      </div>
+      <nav class="footer-col" aria-label="Products">
+        <h4>Products</h4>
+        <a href="/#products">HierachAI Platform</a>
+        <a href="/products/public-pulse/">AP Public Pulse</a>
+        <a href="/products/agri-satellite/">Agri Satellite Suite</a>
+      </nav>
+      <nav class="footer-col" aria-label="Company">
+        <h4>Company</h4>
+        <a href="/#services">Services</a>
+        <a href="/#about">About</a>
+        <a href="/#training">Training &amp; internships</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <nav class="footer-col" aria-label="Trust">
+        <h4>Trust</h4>
+        <a href="/security/">Security &amp; trust</a>
+        <a href="/privacy/">Privacy policy</a>
+        <a href="/terms/">Terms of use</a>
+        <a href="/verify/">Verify a certificate</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> HierachAI Technologies Private Limited. All rights reserved.</p>
+      <a href="mailto:founder@hierachai.com">founder@hierachai.com</a>
+    </div>
+  </footer>
+</body>
+</html>

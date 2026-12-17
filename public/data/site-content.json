@@ -1,0 +1,100 @@
+{
+  "_readme": "Edit this file to update Products, Achievements and MoUs without touching the layout. Items with \"placeholder\": true are shown only on localhost. For a partner logo, put the image in /assets/partners/ and set \"logo\" to its path. Icons: satellite, leaf, chat, zap, workflow, layers, chart, bot, gov, link, shield, cpu, spark, db, dash, cap.",
+  "products": [
+    {
+      "title": "AP Agri Satellite Suite",
+      "summary": "Four satellite-AI solutions for the Andhra Pradesh Agriculture Department, all shortlisted for proof-of-concept in RTGS hackathons: crop suitability for culturable wastelands, automated crop sowing assessment, crop yield intelligence, and parametric crop insurance with disaster loss assessment.",
+      "badge": "4 POCs · RTGS AP",
+      "icon": "satellite",
+      "tags": [
+        "Sentinel imagery",
+        "Crop intelligence",
+        "Agri insurance"
+      ],
+      "link": "/products/agri-satellite/"
+    },
+    {
+      "title": "AP Public Pulse",
+      "summary": "SLA monitoring and AI prediction for Andhra Pradesh citizen services. Tracks every application across 29+ services from village secretariat through Revenue Inspector and Tahsildar up to district level, pinpoints the stage causing delays, and predicts breaches before they happen.",
+      "badge": "Runner-up · RTIH",
+      "icon": "gov",
+      "tags": [
+        "GovTech",
+        "Governance automation",
+        "Predictive AI"
+      ],
+      "link": "/products/public-pulse/"
+    }
+  ],
+  "stats": [
+    {
+      "value": 2,
+      "prefix": "#",
+      "suffix": "",
+      "label": "Public Pulse Hackathon, Ratan Tata Innovation Hub"
+    },
+    {
+      "value": 4,
+      "suffix": "",
+      "label": "Agriculture POCs shortlisted by RTGS, Govt of AP"
+    },
+    {
+      "value": 2,
+      "suffix": "",
+      "label": "MoUs signed"
+    },
+    {
+      "value": 2.5,
+      "suffix": "M+",
+      "label": "Citizen-service applications analysed in Public Pulse"
+    }
+  ],
+  "milestones": [
+    {
+      "date": "Oct 2025",
+      "title": "HierachAI Technologies incorporated",
+      "text": "Founded in Andhra Pradesh as a women-led AI company building multi-agent systems for organisations and government."
+    },
+    {
+      "date": "Nov 2025",
+      "title": "DPIIT-recognised startup",
+      "text": "Recognised by the Department for Promotion of Industry and Internal Trade under Startup India, and MSME registered."
+    },
+    {
+      "date": "Dec 2025",
+      "title": "Patent application filed",
+      "text": "Indian patent application 202541123659, Hierarchical Multi-Agent SaaS System for Autonomous Organizational Intelligence, published in January 2026."
+    },
+    {
+      "date": "2026",
+      "title": "Runner-up, Public Pulse Hackathon",
+      "text": "2nd place at the Ratan Tata Innovation Hub, Andhra Pradesh, for AP Public Pulse, our SLA monitoring and AI prediction engine for citizen services."
+    },
+    {
+      "date": "Jun 2026",
+      "title": "First paid AI project delivered",
+      "text": "Delivered an AI solution for our MoU partner Haryak Technologies."
+    },
+    {
+      "date": "Sep 2026",
+      "title": "4 agriculture POCs with RTGS",
+      "text": "Shortlisted for proof-of-concept in four Agriculture Department hackathons: wastelands crop suitability, parametric insurance, crop yield intelligence and sowing assessment."
+    }
+  ],
+  "mous": [
+    {
+      "partner": "Haryak Technologies",
+      "type": "MoU",
+      "date": "2026",
+      "scope": "Collaboration on AI solutions. Our first paid AI project was delivered for Haryak in June 2026.",
+      "logo": ""
+    },
+    {
+      "partner": "Aragonda Smarthub",
+      "type": "MoU",
+      "date": "2026",
+      "scope": "Collaboration on AI solutions and technology adoption.",
+      "logo": ""
+    }
+  ]
+}

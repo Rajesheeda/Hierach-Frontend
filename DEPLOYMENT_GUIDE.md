@@ -1,147 +1,97 @@
-# How to View and Deploy Your HierachAI Website
+# Deploying hierachai.com (Netlify)
 
-## 📱 How to View Your Website Locally (Right Now)
+The live site is served by **Netlify** (confirmed: the server answers with `Server: Netlify`). GoDaddy is only where the
+domain is registered; its DNS points to Netlify. The old GoDaddy File Manager instructions no longer apply.
 
-### Method 1: Direct Browser Opening (Easiest)
-1. Navigate to your project folder: `C:\Hierach-Frontend\Hierach-Frontend`
-2. Double-click on `index.html`
-3. It will open in your default web browser
-4. **Note**: Some features may work better with Method 2 below
+> **Important:** Netlify's drag-and-drop upload **cannot run the certificate functions**. Use option A or B below.
 
-### Method 2: Using a Local Server (Recommended)
-1. Open PowerShell or Command Prompt
-2. Navigate to your project folder:
+## 1. Check how the site deploys today
+
+1. Log in at https://app.netlify.com and open the site for hierachai.com.
+2. Go to **Deploys**.
+   - If the latest deploys say **"Manual deploy"**, the site was uploaded by drag and drop. Use option A (recommended) or B.
+   - If they mention a GitHub repository, the site is already linked. Push this folder to that repository instead.
+
+## 2A. Recommended: deploy from GitHub (automatic deploys)
+
+This folder is already a Git repository connected to GitHub: `Rajesheeda/Hierach-Frontend`, branch `main`.
+
+> If Netlify is already linked to that repository, **pushing to `main` publishes the new site immediately**.
+> Set `ADMIN_PASSWORD` (step 3) *before* pushing, and preview first with a branch if you want to be careful.
+
+1. Commit and push from this folder:
    ```powershell
-   cd "C:\Hierach-Frontend\Hierach-Frontend"
+   git add .
+   git commit -m "Redesign site and add certificate verification"
+   git push origin main
    ```
-3. Start a simple HTTP server:
-   
-   **If you have Python installed:**
-   ```powershell
-   python -m http.server 8000
-   ```
-   
-   **Or if you have Node.js installed:**
-   ```powershell
-   npx http-server -p 8000
-   ```
-   
-4. Open your browser and go to: `http://localhost:8000`
-5. Press `Ctrl+C` in the terminal to stop the server when done
+2. If Netlify is **not** linked yet: open the existing hierachai.com site, go to **Site configuration → Build & deploy → Continuous deployment → Link repository**, and choose `Hierach-Frontend`.
+   - Build command: *(leave empty)*
+   - Publish directory: `public` (already set in `netlify.toml`)
+   - Functions directory: `netlify/functions` (already set in `netlify.toml`)
+3. Linking the **existing** site keeps the domain and HTTPS exactly as they are.
+   `netlify.toml` overrides any old publish-directory setting in the Netlify UI.
 
----
+From then on, every `git push` deploys automatically.
 
-## 🚀 How to Deploy to GoDaddy (Make it Live)
+## 2B. Alternative: Netlify CLI (no GitHub)
 
-### Step-by-Step Instructions:
+```powershell
+npm install -g netlify-cli
+netlify login
+netlify link          # choose the existing hierachai.com site
+netlify deploy --prod
+```
 
-#### Step 1: Access GoDaddy File Manager
-1. Log in to your **GoDaddy account** at [godaddy.com](https://godaddy.com)
-2. Click on **My Products** (top right)
-3. Find your **Web Hosting** plan and click **Manage**
-4. In the hosting dashboard, look for **File Manager** and click it
-   - It might be under "Files" or "cPanel" section
+## 3. Set the admin password (required for certificates)
 
-#### Step 2: Navigate to Your Website Root Directory
-1. In File Manager, you'll see folders like:
-   - `public_html` (most common)
-   - `www`
-   - `httpdocs`
-   - Or a folder with your domain name
-2. **Open the root folder** (usually `public_html`)
-   - This is where your website files should go
-   - Files here will be accessible at `https://hierachai.com/`
+Netlify → **Site configuration → Environment variables → Add a variable**
 
-#### Step 3: Upload Your Files
-1. **Delete any existing files** in the root directory (if you want a fresh start)
-   - Look for old `index.html` or other files
-   - Select them and delete
+| Key | Value |
+|---|---|
+| `ADMIN_PASSWORD` | a long random password, **20+ characters** (a password manager can generate one) |
 
-2. **Upload your new files:**
-   - Click the **Upload** button (usually at the top)
-   - Select these 4 files from your computer:
-     - `index.html`
-     - `styles.css`
-     - `script.js`
-     - `logo.svg`
-   - Wait for upload to complete (usually takes a few seconds)
+Then trigger a redeploy (**Deploys → Trigger deploy**). The admin page refuses all logins until a password of at least 12 characters is set.
+Never put this password in the code or in `.env.example`.
 
-#### Step 4: Verify Your Files
-1. Make sure all 4 files are in the root directory:
-   - ✅ `index.html`
-   - ✅ `styles.css`
-   - ✅ `script.js`
-   - ✅ `logo.svg`
-2. They should all be in the same folder (the root/public_html folder)
+## 3b. Turn on the contact form (Netlify Forms, free)
 
-#### Step 5: Test Your Website
-1. Open a new browser tab
-2. Go to: **https://hierachai.com/**
-3. Your website should now be live! 🎉
+The contact form on the homepage uses Netlify Forms (free plan: 100 submissions a month).
 
----
+1. Netlify → **Forms** → **Enable form detection**, then redeploy.
+2. After the deploy, a form called **contact** appears under Forms.
+3. **Forms → Form notifications → Add notification → Email notification** → send to founder@hierachai.com.
 
-## 🔧 Alternative: Using FTP (If File Manager Doesn't Work)
+Spam is filtered by a hidden honeypot field. Locally, `npm run dev` only prints submissions in the terminal; nothing is sent.
 
-### If you prefer FTP or File Manager isn't available:
+## 4. Check it works on the live site
 
-1. **Get FTP Credentials:**
-   - In GoDaddy hosting dashboard, find **FTP** section
-   - Note down:
-     - FTP Host/Server (e.g., `ftp.hierachai.com`)
-     - FTP Username
-     - FTP Password
+1. Open https://hierachai.com: the new design loads, and no "placeholder" items appear.
+2. Open https://hierachai.com/admin/, sign in, and issue a **test** certificate. The PDF downloads.
+3. Scan the PDF's QR code with your phone. It should open the verify page showing **Valid certificate**.
+4. Click **Revoke**, then scan again: it should show **Revoked**.
+5. Try https://hierachai.com/verify/?id=HAI-2026-AAAAAAAA: it should show **Not found**.
+6. Back in admin, **Delete** the test certificate.
+7. Send a test message from the contact form: you should land on the thank-you page and get the notification email.
 
-2. **Use an FTP Client:**
-   - Download **FileZilla** (free): [filezilla-project.org](https://filezilla-project.org)
-   - Or use **WinSCP** (Windows): [winscp.net](https://winscp.net)
+## Costs
 
-3. **Connect and Upload:**
-   - Enter your FTP credentials
-   - Connect to the server
-   - Navigate to `public_html` folder
-   - Upload all 4 files (`index.html`, `styles.css`, `script.js`, `logo.svg`)
-   - Your website will be live immediately
+| Item | Cost |
+|---|---|
+| Hosting (Netlify Free: 300 credits/month) | ₹0 |
+| Certificate storage (Netlify Blobs, included) | ₹0 |
+| Certificate functions (around 20 issued a year plus verification scans) | ₹0, a tiny fraction of the free credits |
+| HTTPS certificate | ₹0 (Netlify, automatic) |
+| Domain renewal (GoDaddy) | unchanged, yearly |
 
----
+**Caution:** the Free plan is a hard limit. If a month's credits run out, Netlify pauses the site until the next month.
+Normal traffic for this site is far below the limit. After launch, check **Team → Billing → Usage** once in a while.
+If it ever gets close, the Personal plan costs $9/month.
 
-## ✅ Quick Checklist Before Deploying
+Why not a separate database such as Supabase? Its free projects pause after about a week without activity, so an employer
+scanning a QR code months later could hit an error. Netlify Blobs never pauses and needs no extra account.
 
-- [ ] All 4 files are ready: `index.html`, `styles.css`, `script.js`, `logo.svg`
-- [ ] You've tested the website locally and it looks good
-- [ ] You have your GoDaddy login credentials
-- [ ] You know which folder is your website root (`public_html` or similar)
+## Backups
 
----
-
-## 🆘 Troubleshooting
-
-### Website shows old content?
-- **Clear your browser cache**: Press `Ctrl+Shift+Delete` and clear cached images/files
-- **Wait a few minutes**: Sometimes changes take 5-10 minutes to propagate
-
-### Website shows "Index of" or file list?
-- Make sure `index.html` is in the root folder, not in a subfolder
-- Check the file is named exactly `index.html` (lowercase)
-
-### Styles not loading?
-- Make sure `styles.css` is in the same folder as `index.html`
-- Check file names match exactly (case-sensitive on some servers)
-
-### Need to update content later?
-- Just edit the files on your computer
-- Re-upload them to GoDaddy (they'll replace the old ones)
-- Clear browser cache to see changes
-
----
-
-## 📞 Need Help?
-
-If you encounter any issues:
-1. Check that all files are uploaded correctly
-2. Verify file names match exactly
-3. Make sure files are in the root directory, not a subfolder
-4. Try clearing browser cache or using incognito mode
-
-Your website is ready to go live! 🚀
-
+Every few months, click **Export backup (JSON)** on the admin page and keep the file somewhere safe (it contains students' emails, so treat it as private).
+Issued PDFs can be re-downloaded from the admin list at any time.

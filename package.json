@@ -1,0 +1,16 @@
+{
+  "name": "hierachai-site",
+  "private": true,
+  "type": "module",
+  "description": "hierachai.com — static site + certificate verification functions (Netlify)",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "pages": "node scripts/build-pages.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^10.0.0"
+  }
+}

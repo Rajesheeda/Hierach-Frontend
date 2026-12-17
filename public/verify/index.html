@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify a Certificate — HierachAI</title>
+  <meta name="description" content="Check that a HierachAI internship or training certificate is genuine.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#06080d">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/verify/verify.js" defer></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="spot"></span><span class="grain"></span></div>
+  <svg width="0" height="0" class="sr-only" aria-hidden="true">
+    <symbol id="i-logo" viewBox="266 98 424 512"><g stroke-width="19"><path d="M478 208V556M332 268H624M332 268V330M624 268V330M478 352 398 430H318M398 430 353 497M478 352 558 430H638M558 430 603 497M478 455 430 488V515L420 530M478 455 526 488V515L536 530"/><circle cx="478" cy="158" r="50"/><circle cx="332" cy="352" r="22"/><circle cx="624" cy="352" r="22"/><circle cx="296" cy="432" r="22"/><circle cx="660" cy="432" r="22"/><circle cx="341" cy="515" r="22"/><circle cx="615" cy="515" r="22"/><circle cx="408" cy="548" r="22"/><circle cx="548" cy="548" r="22"/><circle cx="478" cy="578" r="22"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.01"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <header class="site-header scrolled">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="HierachAI home">
+        <span class="brand-mark"><svg class="icon"><use href="#i-logo"/></svg></span>HierachAI
+      </a>
+      <a class="btn btn-ghost btn-sm" href="/">Back to site</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container page-narrow">
+      <span class="eyebrow">// Certificate verification</span>
+      <h1>Is this certificate <em>genuine?</em></h1>
+      <p class="lead">Every HierachAI certificate has a unique ID and QR code. Scan the QR code or enter the ID to check it against our records.</p>
+
+      <form class="inline-form" id="verify-form" action="/verify/" method="get">
+        <label class="sr-only" for="cert-id">Certificate ID</label>
+        <input id="cert-id" name="id" type="text" placeholder="HAI-2026-XXXXXXXX" autocomplete="off" spellcheck="false" required>
+        <button class="btn btn-primary" type="submit">Verify</button>
+      </form>
+
+      <div id="result" aria-live="polite"></div>
+
+      <p class="notice spaced">Only certificates listed here were issued by HierachAI. If the details shown don't match the printed certificate, or the ID isn't found, the certificate is not genuine. Questions: <a class="gradient-text" href="mailto:founder@hierachai.com">founder@hierachai.com</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> HierachAI</span>
+      <nav class="footer-links"><a href="/">Home</a><a href="/#training">Training &amp; internships</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate Admin — HierachAI</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#06080d">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- PDF + QR libraries (pinned versions, integrity-checked) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js" integrity="sha384-Dr98ddmUw2QkdCarNQ+OL7xLty7cSxgR0T7v1tq4UErS/qLV0132sBYTolRAFuOV" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="/admin/certificate-pdf.js" defer></script>
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="spot"></span><span class="grain"></span></div>
+  <svg width="0" height="0" class="sr-only" aria-hidden="true">
+    <symbol id="i-logo" viewBox="266 98 424 512"><g stroke-width="19"><path d="M478 208V556M332 268H624M332 268V330M624 268V330M478 352 398 430H318M398 430 353 497M478 352 558 430H638M558 430 603 497M478 455 430 488V515L420 530M478 455 526 488V515L536 530"/><circle cx="478" cy="158" r="50"/><circle cx="332" cy="352" r="22"/><circle cx="624" cy="352" r="22"/><circle cx="296" cy="432" r="22"/><circle cx="660" cy="432" r="22"/><circle cx="341" cy="515" r="22"/><circle cx="615" cy="515" r="22"/><circle cx="408" cy="548" r="22"/><circle cx="548" cy="548" r="22"/><circle cx="478" cy="578" r="22"/></g></symbol>
+  </svg>
+
+  <header class="site-header scrolled">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="HierachAI home">
+        <span class="brand-mark"><svg class="icon"><use href="#i-logo"/></svg></span>HierachAI
+      </a>
+      <button class="btn btn-ghost btn-sm" id="logout" type="button" hidden>Log out</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <span class="eyebrow">// Admin</span>
+      <h1>Certificates</h1>
+      <p class="lead">Issue internship and training certificates with a QR code that links to <span class="mono">hierachai.com/verify</span>.</p>
+
+      <!-- Login -->
+      <section class="card panel page-narrow" id="login-panel">
+        <h2>Sign in</h2>
+        <p>Enter the admin password set in Netlify (<span class="mono">ADMIN_PASSWORD</span>).</p>
+        <form id="login-form" class="admin-grid">
+          <div class="field">
+            <label for="password">Admin password</label>
+            <input id="password" type="password" autocomplete="current-password" required>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Sign in</button>
+            <span id="login-msg" class="notice error" hidden></span>
+          </div>
+        </form>
+      </section>
+
+      <div class="admin-grid" id="admin-app" hidden>
+        <!-- Issue -->
+        <section class="card panel">
+          <h2>Issue a certificate</h2>
+          <p>The record is saved first, then the PDF downloads. You can download it again from the list below at any time.</p>
+          <form id="issue-form" class="form-grid" novalidate>
+            <div class="field">
+              <label for="f-type">Certificate type</label>
+              <select id="f-type" name="type">
+                <option value="internship">Internship</option>
+                <option value="training">Training programme</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-name">Full name *</label>
+              <input id="f-name" name="name" type="text" maxlength="80" required placeholder="As it should appear on the certificate">
+            </div>
+            <div class="field">
+              <label for="f-role">Role / programme *</label>
+              <input id="f-role" name="role" type="text" maxlength="100" required placeholder="e.g. AI Engineering Intern">
+            </div>
+            <div class="field">
+              <label for="f-email">Email <span class="hint">(private, never shown publicly)</span></label>
+              <input id="f-email" name="email" type="email" maxlength="120" placeholder="student@example.com">
+            </div>
+            <div class="field">
+              <label for="f-start">Start date *</label>
+              <input id="f-start" name="startDate" type="date" required>
+            </div>
+            <div class="field">
+              <label for="f-end">End date *</label>
+              <input id="f-end" name="endDate" type="date" required>
+            </div>
+            <div class="field full">
+              <label for="f-skills">Work &amp; skills <span class="hint">(optional, one line)</span></label>
+              <input id="f-skills" name="skills" type="text" maxlength="220" placeholder="e.g. Built a multi-agent document triage pipeline with Python and LLM APIs">
+            </div>
+            <div class="field">
+              <label for="f-grade">Performance <span class="hint">(optional)</span></label>
+              <input id="f-grade" name="grade" type="text" maxlength="40" placeholder="e.g. Outstanding">
+            </div>
+            <div class="field">
+              <label for="f-sig-name">Signatory name <span class="hint">(remembered on this device)</span></label>
+              <input id="f-sig-name" name="signatoryName" type="text" maxlength="60" placeholder="Your name">
+            </div>
+            <div class="field">
+              <label for="f-sig-title">Signatory title</label>
+              <input id="f-sig-title" name="signatoryTitle" type="text" maxlength="60" value="Founder, HierachAI">
+            </div>
+            <div class="form-actions full">
+              <button class="btn btn-primary" type="submit" id="issue-btn">Issue &amp; download PDF</button>
+              <span id="issue-msg" class="notice" hidden></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- List -->
+        <section class="card panel">
+          <div class="toolbar">
+            <div>
+              <h2>Issued certificates</h2>
+              <p class="hint" id="count"></p>
+            </div>
+            <div class="row-actions">
+              <button class="btn btn-ghost btn-sm" id="export" type="button">Export backup (JSON)</button>
+              <button class="btn btn-ghost btn-sm" id="refresh" type="button">Refresh</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="cert-rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
